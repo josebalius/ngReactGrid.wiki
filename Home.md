@@ -72,4 +72,4 @@ Option        | Type          | Default Value | Description
 ------------- | ------------- | ---- | ----
 batchToggle   | boolean | false | Enables batch toggle checkbox in header that checks/unchecks all row checkboxes
 disableCheckboxField | string | '' | Disable checkboxes in rows with falsy value in referenced field
-hideDisabledCheckboxField | boolean | false | Prevents disabled checkboxes from being rendered
+hideDisabledCheckboxField | boolean | false | Prevent disabled checkboxes from being rendered
