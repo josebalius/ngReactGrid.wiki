@@ -47,12 +47,29 @@ height | integer | 500 | Height of table
 
 E.g.,
 ```
+dataSet = [{
+  user: {
+    firstName: 'Joe',
+    lastName: 'Smith'
+  },
+  disableCheckbox: true
+}, {
+ user: {
+    firstName: 'Jane',
+    lastName: 'Smith'
+  },
+  disableCheckbox: false
+}];
+
 columnDefs: [
-    new ngReactGridCheckbox($scope.selections, {batchToggle: true}),
+    data: dataSet,
+    new ngReactGridCheckbox($scope.selections, {batchToggle: true, disabledCheckboxField: 'disableCheckbox'),
     ...
-]
+];
 ```
 
 Option        | Type          | Default Value | Description
 ------------- | ------------- | ---- | ----
 batchToggle   | boolean | false | Enables batch toggle checkbox in header that checks/unchecks all row checkboxes
+disableCheckboxField | string | '' | Disable checkboxes in rows with falsy value in referenced field
+hideDisabledCheckboxField | boolean | false | Prevents disabled checkboxes from being rendered
