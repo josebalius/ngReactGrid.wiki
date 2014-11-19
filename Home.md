@@ -1,8 +1,22 @@
 ### **ng-react-grid directive grid**
 
-E.g.,
+Example:
 ```
  <ng-react-grid grid="grid"></ng-react-grid>
+
+ var dataSet = [{
+   user: {
+     firstName: 'Joe',
+     lastName: 'Smith'
+   },
+   disableCheckbox: true
+ }, {
+   user: {
+     firstName: 'Jane',
+     lastName: 'Smith'
+   },
+   disableCheckbox: false
+ }];
 
  $scope.grid = {
     data: dataSet,
@@ -13,6 +27,7 @@ E.g.,
         {
             field: "user.firstName",
             displayName: "First Name",
+            columnFilter: true,
             edit: function (row) {
                 return new ngReactGridTextField(row, 'user.firstName');
             }
@@ -39,34 +54,16 @@ localMode | boolean | true | Disable to use server-side processing
 height | integer | 500 | Height of table
 
 
+### **ColumnDefs**
+Option        | Type          | Default Value | Description
+------------- | ------------- | ---- | ----
+field   | string | '' | Data object key or path to column data
+displayName | string | '' | Column header name
+columnFilter | boolean | false | Enables filtering for column data
 
 
-### **Components**
-
+#### **ColumnDefs Components**
 **_ngReactGridCheckbox_**
-
-E.g.,
-```
-dataSet = [{
-  user: {
-    firstName: 'Joe',
-    lastName: 'Smith'
-  },
-  disableCheckbox: true
-}, {
- user: {
-    firstName: 'Jane',
-    lastName: 'Smith'
-  },
-  disableCheckbox: false
-}];
-
-columnDefs: [
-    data: dataSet,
-    new ngReactGridCheckbox($scope.selections, {batchToggle: true, disabledCheckboxField: 'disableCheckbox'),
-    ...
-];
-```
 
 Option        | Type          | Default Value | Description
 ------------- | ------------- | ---- | ----
