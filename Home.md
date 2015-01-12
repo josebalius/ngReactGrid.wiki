@@ -70,3 +70,31 @@ Option        | Type          | Default Value | Description
 batchToggle   | boolean | false | Enables batch toggle checkbox in header that checks/unchecks all row checkboxes
 disableCheckboxField | string | '' | Disable checkboxes in rows with falsy value in referenced field
 hideDisabledCheckboxField | boolean | false | Prevent disabled checkboxes from being rendered
+
+** API **
+
+Method | Options | Description
+------ | ------- | -----------
+setHeaderCheckboxState(checkedValue) | |Selects or de-selects checkbox in header when batchToggle is enabled
+setVisibleCheckboxState(checkedValue) | |Selects or de-selects all non-disabled checkbox in active table page. Updates bound selectionTarget object
+setVisibleCheckboxState(checkedValue, [options]) | | Selects or de-selects checkboxes in specific rows
+ | targetCheckboxes | Object with 'key' and 'value' attributes and associated values that specify which rows to target
+
+Example:
+```
+var checkboxGrid = 
+  new ngReactGridCheckbox($scope.selections, 
+      {batchToggle: true,
+       disableCheckboxField: 'disableCheckbox'});
+
+/* After pushing into grid.columnDefs */
+
+// de-selects checkbox in header when batchToggle is enabled
+checkboxGrid.setHeaderCheckboxState(false)
+
+// Selects all non-disabled checkbox in active table page. Updates bound selectionTarget object
+checkboxGrid.setVisibleCheckboxState(true); 
+
+// Selects only checkbox in rows whose 'user.firstName' in grid.data value is 'Jose1'
+checkboxGrid.setVisibleCheckboxState(true, {targetCheckboxes: {key: 'user.firstName', value: 'Jose1'}}); 
+```
